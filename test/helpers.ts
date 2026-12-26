@@ -36,3 +36,15 @@ export function realModule(files: Record<string, string>, binary = "terraform", 
   );
   return directory;
 }
+
+const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
+
+/**
+ * Writes an executable at `path` that runs the fake-terraform fixture, and returns `path`.
+ * Wrapper commands split on whitespace and reject quotes, so they cannot name the fixture in a checkout path with spaces.
+ */
+export function writeFakeTerraform(path: string): string {
+  const fixture = join(import.meta.dirname, "fixtures", "fake-terraform.mjs");
+  writeFileSync(path, `#!/bin/sh\nexec ${shellQuote(process.execPath)} ${shellQuote(fixture)} "$@"\n`, { mode: 0o700 });
+  return path;
+}

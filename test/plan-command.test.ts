@@ -6,10 +6,10 @@ import { decode } from "@toon-format/toon";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { PLAN_ARGS } from "../src/plan/command.js";
 import { parsePlanFile } from "../src/plan/show.js";
+import { writeFakeTerraform } from "./helpers.js";
 
 const root = join(import.meta.dirname, "..");
 const cli = join(root, "dist", "bin", "terraform-axi.js");
-const fake = join(import.meta.dirname, "fixtures", "fake-terraform.mjs");
 const planFixture = (name: string) => join(import.meta.dirname, "fixtures", "plan", name);
 
 let home: string;
@@ -28,10 +28,11 @@ function tfaxi(args: string[], env: Record<string, string> = {}) {
 }
 /** Configures a wrapper that replays a captured plan stream instead of running Terraform. */
 function withFakeWrapper(): string {
+  const fake = writeFakeTerraform(join(home, "fake-terraform"));
   mkdirSync(join(home, ".config", "terraform-axi"), { recursive: true });
   writeFileSync(
     join(home, ".config", "terraform-axi", "config.json"),
-    JSON.stringify({ binary: "auto", modules: [], wrapper: `${process.execPath} ${fake} {module}` }),
+    JSON.stringify({ binary: "auto", modules: [], wrapper: `sh ${fake} {module}` }),
   );
   return join(home, "calls.jsonl");
 }

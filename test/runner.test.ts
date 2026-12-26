@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { run, runOperation, validateWrapper } from "../src/runner.js";
 import { CliError } from "../src/errors.js";
+import { writeFakeTerraform } from "./helpers.js";
 
 let dir: string;
 let originalEnv: NodeJS.ProcessEnv;
@@ -43,8 +44,8 @@ describe("runner seam", () => {
     vi.stubEnv("TF_AXI_CALL_LOG", callLog);
     vi.stubEnv("TF_AXI_FIXTURE", join(import.meta.dirname, "fixtures", "version.jsonl"));
     vi.stubEnv("AWS_SECRET_ACCESS_KEY", "fixture-secret");
-    const fixture = join(import.meta.dirname, "fixtures", "fake-terraform.mjs");
-    const result = await run(config(`${process.execPath} ${fixture} {module}`), "module-a");
+    const fake = writeFakeTerraform(join(dir, "fake-terraform"));
+    const result = await run(config(`sh ${fake} {module}`), "module-a");
     expect(JSON.parse(result.stdout)).toMatchObject({ terraform_version: "1.2.3" });
     const invocation = JSON.parse(readFileSync(callLog, "utf8")) as {
       argv: string[];
