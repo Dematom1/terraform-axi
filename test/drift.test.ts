@@ -175,7 +175,7 @@ describe("offline drift", () => {
   });
 
   it("withholds diagnostic text in file input even with --full", () => {
-    const file = join(home, "error.jsonl");
+    const file = join(home, "plan error.jsonl");
     const sentinel = "OFFLINE_DIAGNOSTIC_SECRET";
     writeFileSync(
       file,
@@ -196,7 +196,7 @@ describe("offline drift", () => {
       diagnostics: [{ severity: "error", category: "terraform_diagnostic" }],
     });
     expect(stdout).not.toContain(sentinel);
-    expect(String(output.help)).toContain(`--plan-json ${file} --full`);
+    expect(String(output.help)).toContain(`--plan-json '${file}' --full`);
   });
 
   it("reports an unreadable file as an operational error", () => {

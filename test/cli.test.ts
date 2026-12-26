@@ -205,11 +205,11 @@ describe("terraform-axi scaffold", () => {
   });
 
   it("reports an unprobed wrapper without a module or suggested command", () => {
-    const home = mkdtempSync(join(tmpdir(), "terraform-axi-test-"));
+    const home = mkdtempSync(join(tmpdir(), "terraform-axi wrapper-"));
     const configDir = join(home, ".config", "terraform-axi");
     mkdirSync(configDir, { recursive: true });
-    const wrapper = join(home, "wrapper");
-    writeFileSync(wrapper, '#!/bin/sh\nprintf \'{"terraform_version":"9.9.9"}\\n\'\n', { mode: 0o700 });
+    const wrapper = "wrapper";
+    writeFileSync(join(home, wrapper), '#!/bin/sh\nprintf \'{"terraform_version":"9.9.9"}\\n\'\n', { mode: 0o700 });
     writeFileSync(
       join(configDir, "config.json"),
       JSON.stringify({ binary: "auto", modules: [], wrapper: `${wrapper} {module}` }),
@@ -217,7 +217,7 @@ describe("terraform-axi scaffold", () => {
     try {
       const output = execFileSync(process.execPath, [join(root, "dist", "bin", "terraform-axi.js")], {
         encoding: "utf8",
-        env: { PATH: process.env.PATH, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
+        env: { PATH: home, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
       });
       expect(output).toContain("wrapper: not probed (no module configured)");
       expect(output).not.toContain("<module>");
@@ -232,11 +232,11 @@ describe("terraform-axi scaffold", () => {
     ["terraform_version", "terraform"],
     ["tofu_version", "opentofu"],
   ])("identifies %s from a configured wrapper response", (field, flavor) => {
-    const home = mkdtempSync(join(tmpdir(), "terraform-axi-test-"));
+    const home = mkdtempSync(join(tmpdir(), "terraform-axi wrapper-"));
     const configDir = join(home, ".config", "terraform-axi");
     mkdirSync(configDir, { recursive: true });
-    const wrapper = join(home, "wrapper-executable");
-    writeFileSync(wrapper, `#!/bin/sh\nprintf '{"${field}":"9.9.9"}\\n'\n`, { mode: 0o700 });
+    const wrapper = "wrapper-executable";
+    writeFileSync(join(home, wrapper), `#!/bin/sh\nprintf '{"${field}":"9.9.9"}\\n'\n`, { mode: 0o700 });
     writeFileSync(
       join(configDir, "config.json"),
       JSON.stringify({ binary: "auto", modules: ["module-a"], wrapper: `${wrapper} {module}` }),
@@ -244,7 +244,7 @@ describe("terraform-axi scaffold", () => {
     try {
       const output = execFileSync(process.execPath, [join(root, "dist", "bin", "terraform-axi.js")], {
         encoding: "utf8",
-        env: { PATH: process.env.PATH, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
+        env: { PATH: home, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
       });
       expect(output).toContain(`wrapper: wrapper-selected/${flavor} 9.9.9`);
       expect(output).not.toMatch(/^\s+(terraform|tofu):/m);
@@ -281,19 +281,19 @@ printf '{"tofu_version":"1.2.3"}\\n'
   });
 
   it("does not probe a configured wrapper without a module placeholder", () => {
-    const home = mkdtempSync(join(tmpdir(), "terraform-axi-test-"));
+    const home = mkdtempSync(join(tmpdir(), "terraform-axi wrapper-"));
     const configDir = join(home, ".config", "terraform-axi");
     mkdirSync(configDir, { recursive: true });
     const marker = join(home, "executed");
-    const wrapper = join(home, "wrapper");
-    writeFileSync(wrapper, `#!/bin/sh\ntouch "${marker}"\nprintf '{"terraform_version":"9.9.9"}\\n'\n`, {
+    const wrapper = "wrapper";
+    writeFileSync(join(home, wrapper), `#!/bin/sh\n: > "$HOME/executed"\nprintf '{"terraform_version":"9.9.9"}\\n'\n`, {
       mode: 0o700,
     });
     writeFileSync(join(configDir, "config.json"), JSON.stringify({ binary: "auto", modules: ["module-a"], wrapper }));
     try {
       const output = execFileSync(process.execPath, [join(root, "dist", "bin", "terraform-axi.js")], {
         encoding: "utf8",
-        env: { PATH: process.env.PATH, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
+        env: { PATH: home, HOME: home, XDG_CONFIG_HOME: join(home, ".config") },
       });
       expect(output).toContain("via wrapper: not probed; wrapper command cannot be represented safely");
       expect(existsSync(marker)).toBe(false);

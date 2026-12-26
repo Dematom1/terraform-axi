@@ -31,7 +31,7 @@ type Report = {
 let home: string;
 let env: Record<string, string>;
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), "tfaxi-admission-"));
+  home = mkdtempSync(join(tmpdir(), "tfaxi admission-"));
   env = { HOME: home, XDG_CONFIG_HOME: join(home, ".config"), PATH: process.env.PATH ?? "" };
 });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
@@ -93,15 +93,14 @@ it("2/5: saved-plan truncation carries original counts and a runnable selector-p
   expect((decode(recovered.stdout) as Report).changes).toHaveLength(30);
 });
 it("2/5: state --full retrieves every row and complete attributes, with sizes and scoped next commands", () => {
-  const fake = join(home, "fake.mjs");
   writeFileSync(
-    fake,
+    join(home, "fake.mjs"),
     `
     const resources = Array.from({ length: 105 }, (_, i) => ({ address: 'terraform_data.item' + i, type: 'terraform_data', values: { id: 'x'.repeat(500) } }));
     process.stdout.write(process.argv.includes('state') ? resources.map(r => r.address).join('\\n') : JSON.stringify({ values: { root_module: { resources } } }));
   `,
   );
-  expect(cli(["setup", "--wrapper", `${process.execPath} ${fake} {module}`]).status).toBe(0);
+  expect(cli(["setup", "--wrapper", "node fake.mjs {module}"]).status).toBe(0);
   const list = cli(["state", "list", "module's path"]).data as unknown as StateReport;
   expect(list.resources).toHaveLength(100);
   expect(list.total).toBe(105);
@@ -118,14 +117,13 @@ it("2/5: state --full retrieves every row and complete attributes, with sizes an
   expect(full.help).toBeUndefined();
 });
 it("preserves --binary in state follow-up commands through the built CLI", () => {
-  const module = join(home, "module");
+  const module = join(home, "my module");
   const bin = join(home, "bin");
   mkdirSync(module);
   mkdirSync(bin);
   const marker = join(home, "wrapper-called");
-  const wrapper = join(home, "wrapper.mjs");
   writeFileSync(
-    wrapper,
+    join(home, "wrapper.mjs"),
     `import { writeFileSync } from "node:fs"; writeFileSync(${JSON.stringify(marker)}, "called");`,
   );
   const tofu = join(bin, "tofu");
@@ -135,12 +133,12 @@ it("preserves --binary in state follow-up commands through the built CLI", () =>
   );
   chmodSync(tofu, 0o700);
   env.PATH = `${bin}:${env.PATH}`;
-  expect(cli(["setup", "--wrapper", `${process.execPath} ${wrapper} {module}`]).status).toBe(0);
+  expect(cli(["setup", "--wrapper", "node wrapper.mjs {module}"]).status).toBe(0);
 
   const result = cli(["state", "list", module, "--binary", "tofu"]);
   expect(result.status).toBe(0);
-  expect(result.stdout).toContain(`state resource ${module} '<address>' --binary tofu`);
-  expect(result.stdout).toContain(`state list ${module} --full --binary tofu`);
+  expect(result.stdout).toContain(`state resource '${module}' '<address>' --binary tofu`);
+  expect(result.stdout).toContain(`state list '${module}' --full --binary tofu`);
   expect(existsSync(marker)).toBe(false);
 });
 
@@ -216,12 +214,11 @@ it("4: context is directory scoped; explicit end capture enriches only that dire
 it("4: relative module registrations stay usable by wrappers while context resolves their registration directory", () => {
   const module = join(home, "module");
   mkdirSync(module);
-  const wrapper = join(home, "wrapper.mjs");
   writeFileSync(
-    wrapper,
+    join(home, "wrapper.mjs"),
     `if (process.argv[2] !== "module") process.exit(1); process.stdout.write('{"terraform_version":"9.9.9"}');`,
   );
-  expect(cli(["setup", "--module", "module", "--wrapper", `${process.execPath} ${wrapper} {module}`]).status).toBe(0);
+  expect(cli(["setup", "--module", "module", "--wrapper", "node wrapper.mjs {module}"]).status).toBe(0);
   const config = JSON.parse(readFileSync(join(home, ".config/terraform-axi/config.json"), "utf8"));
   expect(config.modules).toEqual(["module"]);
   expect(cli([], "{}", module, "terraform-axi-ctx").data.terraform_axi.modules).toEqual(["module"]);

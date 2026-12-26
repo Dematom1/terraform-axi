@@ -64,10 +64,10 @@ afterAll(() => {
 const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 
 describe.each(binaries)("plan with real %s on a throwaway local-backend module", (binary) => {
-  const home = mkdtempSync(join(tmpdir(), "tfaxi-real-plan-"));
+  const home = mkdtempSync(join(tmpdir(), "tfaxi real-plan-"));
   cleanup.push(home);
   // Only PATH reaches the CLI: no cloud credentials, no TF_* variables.
-  const env = { PATH: process.env.PATH ?? "", HOME: home, XDG_CONFIG_HOME: join(home, ".config") };
+  const env = { PATH: `${home}:${process.env.PATH ?? ""}`, HOME: home, XDG_CONFIG_HOME: join(home, ".config") };
   const configure = (config: object) => {
     mkdirSync(join(home, ".config", "terraform-axi"), { recursive: true });
     writeFileSync(join(home, ".config", "terraform-axi", "config.json"), JSON.stringify(config));
@@ -123,11 +123,10 @@ describe.each(binaries)("plan with real %s on a throwaway local-backend module",
   });
 
   it("runs through a configured wrapper command", () => {
-    const wrapper = join(home, "tf-wrapper");
-    writeFileSync(wrapper, `#!/bin/sh\nmodule=$1\nshift\nexec ${which(binary)} -chdir="$module" "$@"\n`, {
+    writeFileSync(join(home, "tf-wrapper"), `#!/bin/sh\nmodule=$1\nshift\nexec ${binary} -chdir="$module" "$@"\n`, {
       mode: 0o700,
     });
-    configure({ binary: "auto", modules: [module], wrapper: `${wrapper} {module}` });
+    configure({ binary: "auto", modules: [module], wrapper: "tf-wrapper {module}" });
     const { status, report } = tfaxi(["plan", module, "--expect", "add=2,change=1,destroy=2"]);
     expect(status).toBe(0);
     expect(report).toMatchObject({ via: "wrapper", expect: { status: "pass" } });
