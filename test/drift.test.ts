@@ -1,14 +1,14 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { decode } from "@toon-format/toon";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parsePlanEvents } from "../src/plan/events.js";
+import { writeFakeTerraform } from "./helpers.js";
 
 const root = join(import.meta.dirname, "..");
 const cli = join(root, "dist", "bin", "terraform-axi.js");
-const fake = join(import.meta.dirname, "fixtures", "fake-terraform.mjs");
 const fixture = (name: string) => join(import.meta.dirname, "fixtures", "plan", `${name}.jsonl`);
 
 let home: string;
@@ -23,14 +23,20 @@ function configure(settings: object) {
   mkdirSync(join(home, ".config", "terraform-axi"), { recursive: true });
   writeFileSync(join(home, ".config", "terraform-axi", "config.json"), JSON.stringify(settings));
 }
-const withWrapper = () => configure({ binary: "auto", modules: [], wrapper: `${process.execPath} ${fake} {module}` });
+/** Configures a wrapper that replays a captured plan stream, and returns its command without the module. */
+function withWrapper(): string {
+  const command = "env fake-terraform";
+  writeFakeTerraform(join(home, "fake-terraform"));
+  configure({ binary: "auto", modules: [], wrapper: `${command} {module}` });
+  return command;
+}
 
 /** Runs the built CLI with an allowlisted env: no inherited cloud credentials or TF_* variables. */
 function drift(args: string[], env: Record<string, string> = {}) {
   const result = spawnSync(process.execPath, [cli, "drift", ...args], {
     encoding: "utf8",
     env: {
-      PATH: process.env.PATH ?? "",
+      PATH: `${home}:${process.env.PATH ?? ""}`,
       HOME: home,
       XDG_CONFIG_HOME: join(home, ".config"),
       TF_AXI_CALL_LOG: callLog,
@@ -53,7 +59,7 @@ describe.each(["terraform-1.15.8", "tofu-1.13.1"])("drift on captured %s streams
       change: 0,
       destroy: 0,
     });
-    withWrapper();
+    const command = withWrapper();
     const { status, output } = drift(["infra/a b"], { TF_AXI_FIXTURE: fixture(`${prefix}-drift`) });
     expect(status).toBe(0);
     expect(output).toMatchObject({
@@ -61,7 +67,7 @@ describe.each(["terraform-1.15.8", "tofu-1.13.1"])("drift on captured %s streams
       status: "drift detected",
       drifted: 1,
       drift: [{ action: "delete", address: "local_file.drifted" }],
-      human_only: `${process.execPath} ${fake} 'infra/a b' apply -refresh-only`,
+      human_only: `${command} 'infra/a b' apply -refresh-only`,
     });
     expect(output.version).toMatch(/^(terraform 1\.15\.8|tofu 1\.13\.1)$/);
     expect(output.via).toBe("wrapper");
@@ -108,7 +114,8 @@ describe.each(["terraform-1.15.8", "tofu-1.13.1"])("drift on captured %s streams
 describe("offline drift", () => {
   it.each(["terraform-1.15.8", "tofu-1.13.1"])("matches live drift from the captured %s stream", (prefix) => {
     withWrapper();
-    const file = fixture(`${prefix}-drift`);
+    const file = join(home, "captured drift.jsonl");
+    copyFileSync(fixture(`${prefix}-drift`), file);
     const live = drift(["m"], { TF_AXI_FIXTURE: file });
     rmSync(callLog);
     const { status, output } = drift(["--plan-json", file]);
@@ -123,7 +130,7 @@ describe("offline drift", () => {
     expect(output).not.toHaveProperty("module");
     expect(output).not.toHaveProperty("via");
     expect(output.help).toEqual([
-      `Run \`terraform-axi plan --plan-json ${file}\` to see planned configuration changes`,
+      `Run \`terraform-axi plan --plan-json '${file}'\` to see planned configuration changes`,
     ]);
     expect(() => readFileSync(callLog)).toThrow();
   });
@@ -201,7 +208,7 @@ describe("offline drift", () => {
   it.each([
     ["m", "--plan-json", "f"],
     ["--plan-json", "f", "--binary", "tofu"],
-    ["--plan-json", "f", "--wrapper", `${process.execPath} ${fake} {module}`],
+    ["--plan-json", "f", "--wrapper", "just tf {module}"],
   ])("rejects incompatible selectors %j before spawning", (...args) => {
     withWrapper();
     expect(drift(args).status).toBe(2);
@@ -269,7 +276,7 @@ describe("drift invocation", () => {
   it("builds human_only from the selected binary and module directory", () => {
     const bin = join(home, "bin");
     mkdirSync(bin);
-    writeFileSync(join(bin, "terraform"), `#!/bin/sh\nexec ${process.execPath} ${fake} "$@"\n`, { mode: 0o700 });
+    writeFakeTerraform(join(bin, "terraform"));
     const module = join(home, "my module");
     mkdirSync(module);
     configure({ binary: "auto", modules: [] });
@@ -301,11 +308,11 @@ describe("drift invocation", () => {
     );
     withWrapper();
     let module = "infra/a b";
-    const env = { TF_AXI_FIXTURE: stream, PATH: process.env.PATH ?? "" };
+    const env = { TF_AXI_FIXTURE: stream, PATH: `${home}:${process.env.PATH ?? ""}` };
     if (binary) {
       const bin = join(home, "bin");
       mkdirSync(bin);
-      writeFileSync(join(bin, binary), `#!/bin/sh\nexec ${process.execPath} ${fake} "$@"\n`, { mode: 0o700 });
+      writeFakeTerraform(join(bin, binary));
       module = join(home, "my module");
       mkdirSync(module);
       env.PATH = `${bin}:${env.PATH}`;
