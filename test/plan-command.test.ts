@@ -14,7 +14,7 @@ const planFixture = (name: string) => join(import.meta.dirname, "fixtures", "pla
 
 let home: string;
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), "tfaxi-plan-"));
+  home = mkdtempSync(join(tmpdir(), "tfaxi plan-"));
 });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
@@ -336,19 +336,16 @@ describe("plan <module> through the configured runner", () => {
     ]);
   });
   it("uses a per-invocation wrapper without changing config and rejects invalid selectors", () => {
-    const marker = join(home, "override-called");
-    const override = join(home, "override.mjs");
-    writeFileSync(
-      override,
-      `import { appendFileSync, readFileSync } from "node:fs"; appendFileSync(${JSON.stringify(marker)}, "called"); process.stdout.write(readFileSync(process.env.TF_AXI_FIXTURE, "utf8"));`,
-    );
-    const command = `${process.execPath} ${override} {module}`;
+    const log = join(home, "override-calls.jsonl");
+    writeFakeTerraform(join(home, "override"));
+    const command = "override {module}";
     const result = tfaxi(["plan", "infra/prod", "--wrapper", command], {
+      TF_AXI_CALL_LOG: log,
       TF_AXI_FIXTURE: planFixture("terraform-1.15.8-no-change.jsonl"),
     });
     expect(result.status).toBe(0);
     expect(result.report.via).toBe("wrapper");
-    expect(existsSync(marker)).toBe(true);
+    expect(calls(log)[0]!.argv[0]).toBe("infra/prod");
     expect(existsSync(join(home, ".config"))).toBe(false);
     for (const args of [
       ["plan", "infra/prod", "--wrapper", "x;y {module}"],
@@ -454,11 +451,10 @@ describe("plan <module> through the configured runner", () => {
 
   it("kills a plan that outlives --timeout", () => {
     mkdirSync(join(home, ".config", "terraform-axi"), { recursive: true });
-    const slow = join(home, "slow");
-    writeFileSync(slow, "#!/bin/sh\nsleep 30\n", { mode: 0o700 });
+    writeFileSync(join(home, "slow"), "#!/bin/sh\nsleep 30\n", { mode: 0o700 });
     writeFileSync(
       join(home, ".config", "terraform-axi", "config.json"),
-      JSON.stringify({ binary: "auto", modules: [], wrapper: `${slow} {module}` }),
+      JSON.stringify({ binary: "auto", modules: [], wrapper: "slow {module}" }),
     );
     const started = Date.now();
     const { status, report } = tfaxi(["plan", "m", "--timeout", "1"]);

@@ -9,7 +9,8 @@ import { writeFakeTerraform } from "./helpers.js";
 let dir: string;
 let originalEnv: NodeJS.ProcessEnv;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "tfaxi-runner-"));
+  // Exercise wrapper lookup with spaces even when TMPDIR itself has none.
+  dir = mkdtempSync(join(tmpdir(), "tfaxi runner-"));
   originalEnv = { ...process.env };
   for (const key of Object.keys(process.env)) delete process.env[key];
   Object.assign(process.env, { PATH: originalEnv.PATH ?? "", HOME: dir, XDG_CONFIG_HOME: join(dir, ".config") });
@@ -20,11 +21,11 @@ afterEach(() => {
   Object.assign(process.env, originalEnv);
   rmSync(dir, { recursive: true, force: true });
 });
-function executable(body: string): string {
-  const path = join(dir, `fake-${Math.random().toString(16).slice(2)}`);
-  writeFileSync(path, `#!/bin/sh\n${body}\n`, { mode: 0o700 });
-  chmodSync(path, 0o700);
-  return path;
+function executable(body: string, mode = 0o700): string {
+  const name = "tfaxi-wrapper";
+  writeFileSync(join(dir, name), `#!/bin/sh\n${body}\n`, { mode });
+  vi.stubEnv("PATH", dir);
+  return name;
 }
 const config = (wrapper: string) => ({ binary: "auto" as const, modules: [], wrapper });
 
@@ -153,20 +154,20 @@ describe("runner seam", () => {
     });
   });
   it("maps missing executable and timeout", async () => {
-    await expect(run(config(`${join(dir, "missing")} {module}`), "mod")).rejects.toThrow("not found");
-    const slow = executable("sleep 2");
+    const slow = executable("/bin/sleep 2");
+    await expect(run(config("missing {module}"), "mod")).rejects.toThrow("not found");
     await expect(run(config(`${slow} {module}`), "mod", 10)).rejects.toMatchObject({ message: "timeout" });
   });
   it("maps a non-executable binary", async () => {
-    const denied = executable("exit 0");
-    chmodSync(denied, 0o000);
+    const denied = executable("exit 0", 0o600);
     await expect(run(config(`${denied} {module}`), "mod")).rejects.toMatchObject({
       message: "not executable",
     });
-    chmodSync(denied, 0o700);
   });
   it("maps nonzero exit to failed", async () => {
     const failed = executable("exit 1");
-    await expect(run(config(`${failed} {module}`), "mod")).rejects.toBeInstanceOf(CliError);
+    const result = run(config(`${failed} {module}`), "mod");
+    await expect(result).rejects.toBeInstanceOf(CliError);
+    await expect(result).rejects.toMatchObject({ message: "failed" });
   });
 });
