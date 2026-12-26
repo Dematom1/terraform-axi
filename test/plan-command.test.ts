@@ -22,17 +22,17 @@ afterEach(() => rmSync(home, { recursive: true, force: true }));
 function tfaxi(args: string[], env: Record<string, string> = {}) {
   const result = spawnSync(process.execPath, [cli, ...args], {
     encoding: "utf8",
-    env: { PATH: process.env.PATH ?? "", HOME: home, XDG_CONFIG_HOME: join(home, ".config"), ...env },
+    env: { PATH: `${home}:${process.env.PATH ?? ""}`, HOME: home, XDG_CONFIG_HOME: join(home, ".config"), ...env },
   });
   return { status: result.status, stdout: result.stdout, report: decode(result.stdout) as Record<string, unknown> };
 }
 /** Configures a wrapper that replays a captured plan stream instead of running Terraform. */
 function withFakeWrapper(): string {
-  const fake = writeFakeTerraform(join(home, "fake-terraform"));
+  writeFakeTerraform(join(home, "fake-terraform"));
   mkdirSync(join(home, ".config", "terraform-axi"), { recursive: true });
   writeFileSync(
     join(home, ".config", "terraform-axi", "config.json"),
-    JSON.stringify({ binary: "auto", modules: [], wrapper: `sh ${fake} {module}` }),
+    JSON.stringify({ binary: "auto", modules: [], wrapper: "env fake-terraform {module}" }),
   );
   return join(home, "calls.jsonl");
 }

@@ -44,8 +44,9 @@ describe("runner seam", () => {
     vi.stubEnv("TF_AXI_CALL_LOG", callLog);
     vi.stubEnv("TF_AXI_FIXTURE", join(import.meta.dirname, "fixtures", "version.jsonl"));
     vi.stubEnv("AWS_SECRET_ACCESS_KEY", "fixture-secret");
-    const fake = writeFakeTerraform(join(dir, "fake-terraform"));
-    const result = await run(config(`sh ${fake} {module}`), "module-a");
+    writeFakeTerraform(join(dir, "fake-terraform"));
+    vi.stubEnv("PATH", `${dir}:${process.env.PATH}`);
+    const result = await run(config("env fake-terraform {module}"), "module-a");
     expect(JSON.parse(result.stdout)).toMatchObject({ terraform_version: "1.2.3" });
     const invocation = JSON.parse(readFileSync(callLog, "utf8")) as {
       argv: string[];

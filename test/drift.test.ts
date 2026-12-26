@@ -25,7 +25,8 @@ function configure(settings: object) {
 }
 /** Configures a wrapper that replays a captured plan stream, and returns its command without the module. */
 function withWrapper(): string {
-  const command = `sh ${writeFakeTerraform(join(home, "fake-terraform"))}`;
+  const command = "env fake-terraform";
+  writeFakeTerraform(join(home, "fake-terraform"));
   configure({ binary: "auto", modules: [], wrapper: `${command} {module}` });
   return command;
 }
@@ -35,7 +36,7 @@ function drift(args: string[], env: Record<string, string> = {}) {
   const result = spawnSync(process.execPath, [cli, "drift", ...args], {
     encoding: "utf8",
     env: {
-      PATH: process.env.PATH ?? "",
+      PATH: `${home}:${process.env.PATH ?? ""}`,
       HOME: home,
       XDG_CONFIG_HOME: join(home, ".config"),
       TF_AXI_CALL_LOG: callLog,
@@ -113,7 +114,7 @@ describe.each(["terraform-1.15.8", "tofu-1.13.1"])("drift on captured %s streams
 describe("offline drift", () => {
   it.each(["terraform-1.15.8", "tofu-1.13.1"])("matches live drift from the captured %s stream", (prefix) => {
     withWrapper();
-    const file = join(home, "drift.jsonl");
+    const file = join(home, "captured drift.jsonl");
     copyFileSync(fixture(`${prefix}-drift`), file);
     const live = drift(["m"], { TF_AXI_FIXTURE: file });
     rmSync(callLog);
@@ -129,7 +130,7 @@ describe("offline drift", () => {
     expect(output).not.toHaveProperty("module");
     expect(output).not.toHaveProperty("via");
     expect(output.help).toEqual([
-      `Run \`terraform-axi plan --plan-json ${file}\` to see planned configuration changes`,
+      `Run \`terraform-axi plan --plan-json '${file}'\` to see planned configuration changes`,
     ]);
     expect(() => readFileSync(callLog)).toThrow();
   });
@@ -307,7 +308,7 @@ describe("drift invocation", () => {
     );
     withWrapper();
     let module = "infra/a b";
-    const env = { TF_AXI_FIXTURE: stream, PATH: process.env.PATH ?? "" };
+    const env = { TF_AXI_FIXTURE: stream, PATH: `${home}:${process.env.PATH ?? ""}` };
     if (binary) {
       const bin = join(home, "bin");
       mkdirSync(bin);
