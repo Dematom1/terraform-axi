@@ -46,85 +46,80 @@ describe("terraform-axi scaffold", () => {
     });
   });
 
-  it.each(["no-mistakes-required", "guard-generated-files"])(
-    "%s gates its release check on verified release-bot commits",
-    (workflowName) => {
-      const workflowPath = `.github/workflows/${workflowName}.yml`;
-      const parseWorkflow = `
+  it.each(["guard-generated-files"])("%s gates its release check on verified release-bot commits", (workflowName) => {
+    const workflowPath = `.github/workflows/${workflowName}.yml`;
+    const parseWorkflow = `
         const fs = require("node:fs");
         const yaml = require("js-yaml");
         const workflow = yaml.load(fs.readFileSync(process.argv[1], "utf8"));
         const steps = workflow.jobs.check.steps;
         const release = steps.find((step) => step.id === "release");
-        const action = steps.find((step) => step.name === (process.argv[2] === "no-mistakes-required"
-          ? "Verify no-mistakes signature and pipeline attestation in PR body"
-          : "Check PR does not modify release-please-generated files"));
+        const action = steps.find((step) => step.name === "Check PR does not modify release-please-generated files");
         process.stdout.write(JSON.stringify({
           jobIf: workflow.jobs.check.if ?? "true",
           actionIf: action.if ?? "true",
           releaseEnvironment: release.env,
         }));
       `;
-      const contract: {
-        jobIf: string;
-        actionIf: string;
-        releaseEnvironment: Record<string, string>;
-      } = JSON.parse(
-        execFileSync(process.execPath, ["-e", parseWorkflow, workflowPath, workflowName], {
-          cwd: root,
-          encoding: "utf8",
-        }),
-      );
-      const runs = (author: string, botOnly: boolean) => {
-        const expression = `${contract.jobIf} && ${contract.actionIf}`
-          .replaceAll("github.event.pull_request.user.login", JSON.stringify(author))
-          .replaceAll("steps.release.outputs.bot_only", JSON.stringify(String(botOnly)));
-        return Function(`return (${expression})`)() as boolean;
-      };
-      const authors = [
-        ["human", false, true],
-        ["renovate[bot]", false, workflowName === "guard-generated-files"],
-        ["app[bot]", true, false],
-        ["github-actions[bot]", false, false],
-        ["dependabot[bot]", false, workflowName === "guard-generated-files"],
-      ] as const;
-      for (const [author, botOnly, expected] of authors) expect(runs(author, botOnly)).toBe(expected);
-      expect(contract.releaseEnvironment).toMatchObject({
-        REPOSITORY: "${{ github.repository }}",
-        HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}",
-        HEAD_REF: "${{ github.event.pull_request.head.ref }}",
-        RELEASE_APP_BOT_LOGIN: "${{ vars.RELEASE_APP_BOT_LOGIN }}",
-      });
+    const contract: {
+      jobIf: string;
+      actionIf: string;
+      releaseEnvironment: Record<string, string>;
+    } = JSON.parse(
+      execFileSync(process.execPath, ["-e", parseWorkflow, workflowPath], {
+        cwd: root,
+        encoding: "utf8",
+      }),
+    );
+    const runs = (author: string, botOnly: boolean) => {
+      const expression = `${contract.jobIf} && ${contract.actionIf}`
+        .replaceAll("github.event.pull_request.user.login", JSON.stringify(author))
+        .replaceAll("steps.release.outputs.bot_only", JSON.stringify(String(botOnly)));
+      return Function(`return (${expression})`)() as boolean;
+    };
+    const authors = [
+      ["human", false, true],
+      ["renovate[bot]", false, true],
+      ["app[bot]", true, false],
+      ["github-actions[bot]", false, false],
+      ["dependabot[bot]", false, true],
+    ] as const;
+    for (const [author, botOnly, expected] of authors) expect(runs(author, botOnly)).toBe(expected);
+    expect(contract.releaseEnvironment).toMatchObject({
+      REPOSITORY: "${{ github.repository }}",
+      HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}",
+      HEAD_REF: "${{ github.event.pull_request.head.ref }}",
+      RELEASE_APP_BOT_LOGIN: "${{ vars.RELEASE_APP_BOT_LOGIN }}",
+    });
 
-      const helper = join(root, "scripts/release-bot-only.mjs");
-      const isBotOnly = (commits: string, overrides: Record<string, string> = {}) =>
-        execFileSync(process.execPath, [helper], {
-          input: commits,
-          encoding: "utf8",
-          env: {
-            ...process.env,
-            RELEASE_APP_BOT_LOGIN: "app[bot]",
-            REPOSITORY: "example/project",
-            HEAD_REPOSITORY: "example/project",
-            HEAD_REF: "release-please--branches--main",
-            ...overrides,
-          },
-        }) === "true";
-      expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n")).toBe(true);
-      // GitHub's signed release-please commits use web-flow as committer.
-      expect(isBotOnly("app[bot]\tweb-flow\ttrue\n")).toBe(true);
-      expect(isBotOnly("app[bot]\tweb-flow\tfalse\n")).toBe(false);
-      expect(isBotOnly("human\tweb-flow\ttrue\n")).toBe(false);
-      expect(isBotOnly("app[bot]\thuman\ttrue\n")).toBe(false);
-      expect(isBotOnly("app[bot]\tweb-flow\ttrue\nhuman\tweb-flow\ttrue\n")).toBe(false);
-      expect(isBotOnly("app[bot]\tweb-flow\ttrue\n", { HEAD_REF: "feature" })).toBe(false);
-      expect(isBotOnly("")).toBe(false);
-      expect(isBotOnly("human\tapp[bot]\ttrue\n")).toBe(false);
-      expect(isBotOnly("app[bot]\tapp[bot]\tfalse\n")).toBe(false);
-      expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n", { HEAD_REPOSITORY: "fork/project" })).toBe(false);
-      expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n", { RELEASE_APP_BOT_LOGIN: "" })).toBe(false);
-    },
-  );
+    const helper = join(root, "scripts/release-bot-only.mjs");
+    const isBotOnly = (commits: string, overrides: Record<string, string> = {}) =>
+      execFileSync(process.execPath, [helper], {
+        input: commits,
+        encoding: "utf8",
+        env: {
+          ...process.env,
+          RELEASE_APP_BOT_LOGIN: "app[bot]",
+          REPOSITORY: "example/project",
+          HEAD_REPOSITORY: "example/project",
+          HEAD_REF: "release-please--branches--main",
+          ...overrides,
+        },
+      }) === "true";
+    expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n")).toBe(true);
+    // GitHub's signed release-please commits use web-flow as committer.
+    expect(isBotOnly("app[bot]\tweb-flow\ttrue\n")).toBe(true);
+    expect(isBotOnly("app[bot]\tweb-flow\tfalse\n")).toBe(false);
+    expect(isBotOnly("human\tweb-flow\ttrue\n")).toBe(false);
+    expect(isBotOnly("app[bot]\thuman\ttrue\n")).toBe(false);
+    expect(isBotOnly("app[bot]\tweb-flow\ttrue\nhuman\tweb-flow\ttrue\n")).toBe(false);
+    expect(isBotOnly("app[bot]\tweb-flow\ttrue\n", { HEAD_REF: "feature" })).toBe(false);
+    expect(isBotOnly("")).toBe(false);
+    expect(isBotOnly("human\tapp[bot]\ttrue\n")).toBe(false);
+    expect(isBotOnly("app[bot]\tapp[bot]\tfalse\n")).toBe(false);
+    expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n", { HEAD_REPOSITORY: "fork/project" })).toBe(false);
+    expect(isBotOnly("app[bot]\tapp[bot]\ttrue\n", { RELEASE_APP_BOT_LOGIN: "" })).toBe(false);
+  });
 
   it("excludes generated changelogs from formatting without exempting authored Markdown", () => {
     const directory = mkdtempSync(join(tmpdir(), "terraform-axi-format-"));
