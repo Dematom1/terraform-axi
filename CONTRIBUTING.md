@@ -14,7 +14,7 @@ See [the new AXI tool checklist](docs/new-axi-tool-checklist.md) for structural 
 
 ## Dependency update pilot
 
-Only this repository adopts the shared Renovate preset and dependency verification workflow from `Dematom1/oss-workflows`. Both references use the same immutable commit. Renovate manages npm dependencies only: action updates require a normal PR.
+Only this repository adopts the shared Renovate preset and dependency verification workflow from `Dematom1/oss-workflows`. Both references use the same immutable commit. Renovate manages npm dependencies and the shared-rules caller `Dematom1/oss-workflows` only: other action updates require a normal PR.
 
 Non-major updates form one weekly batch after a three-day release delay. Majors remain separate and require review. Platform automerge requires passing required checks and the repository's Terraform-managed `allow_auto_merge` setting.
 
