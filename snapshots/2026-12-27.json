@@ -1,0 +1,976 @@
+{
+  "date": "2026-12-27",
+  "captured_at": "2026-12-27T06:26:08.739Z",
+  "repos": {
+    "terraform-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "terraform-axi",
+          "downloads": [
+            {
+              "downloads": 44,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 71,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 43,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 52,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 143,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 158,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 42,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 17,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 47,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 27,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 9,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 6,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 73,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 47,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 69,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 18,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 33,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 52,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 26,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 49,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 69,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 42,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 87,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "terraform-axi",
+          "downloads": {
+            "0.0.0": 5,
+            "0.0.0-stage": 3,
+            "0.1.0": 2,
+            "0.1.1": 162,
+            "0.1.2": 2,
+            "0.1.3": 2,
+            "0.1.4": 2,
+            "0.1.5": 2,
+            "0.1.6": 1,
+            "0.1.7": 155,
+            "0.1.8": 3
+          }
+        }
+      },
+      "release": {
+        "github_tag": "terraform-axi-v0.1.8",
+        "github_version": "0.1.8",
+        "github_published_at": "2026-11-23T18:34:54Z",
+        "npm_latest": "0.1.7",
+        "npm_published_at": "2026-11-23T19:10:26.599Z",
+        "in_sync": false,
+        "mismatch_hours": 803.2617055555555
+      }
+    },
+    "argocd-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "argocd-axi",
+          "downloads": [
+            {
+              "downloads": 7,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 18,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 17,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 12,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 34,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 1,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 44,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 41,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 16,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 4,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 43,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 28,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 79,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 8,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 26,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 1,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 20,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 0,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 15,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 26,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 27,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 45,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "argocd-axi",
+          "downloads": {
+            "0.0.0-stage": 2,
+            "0.1.0": 2,
+            "0.1.10": 1,
+            "0.1.11": 2,
+            "0.1.12": 2,
+            "0.1.13": 1,
+            "0.1.14": 2,
+            "0.1.15": 3,
+            "0.1.16": 110,
+            "0.1.2": 1,
+            "0.1.3": 1,
+            "0.1.4": 1,
+            "0.1.5": 1,
+            "0.1.7": 2,
+            "0.1.8": 1,
+            "0.1.9": 2
+          }
+        }
+      },
+      "release": {
+        "github_tag": "argocd-axi-v0.1.16",
+        "github_version": "0.1.16",
+        "github_published_at": "2026-11-11T23:25:42Z",
+        "npm_latest": "0.1.16",
+        "npm_published_at": "2026-11-15T21:37:40.127Z",
+        "in_sync": true,
+        "mismatch_hours": 0
+      }
+    },
+    "datadog-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "datadog-axi",
+          "downloads": [
+            {
+              "downloads": 5,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 8,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 17,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 60,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 4,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 40,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 7,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 27,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 79,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 31,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 24,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 1,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 25,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 56,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "datadog-axi",
+          "downloads": {
+            "0.0.0-stage": 1,
+            "0.1.0": 1,
+            "0.1.10": 1,
+            "0.1.11": 1,
+            "0.1.12": 2,
+            "0.1.13": 2,
+            "0.1.14": 130,
+            "0.1.3": 1,
+            "0.1.5": 1,
+            "0.1.6": 1,
+            "0.1.7": 1,
+            "0.1.8": 1,
+            "0.1.9": 1
+          }
+        }
+      },
+      "release": {
+        "github_tag": "datadog-axi-v0.1.14",
+        "github_version": "0.1.14",
+        "github_published_at": "2026-11-16T08:09:38Z",
+        "npm_latest": "0.1.14",
+        "npm_published_at": "2026-11-16T21:42:20.564Z",
+        "in_sync": true,
+        "mismatch_hours": 0
+      }
+    },
+    "argo-workflows-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "argo-workflows-axi",
+          "downloads": [
+            {
+              "downloads": 4,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 12,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 9,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 32,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 59,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 6,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 44,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 62,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 40,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 98,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 30,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 27,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 26,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 0,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 7,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 24,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 22,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 51,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "argo-workflows-axi",
+          "downloads": {
+            "0.1.1": 1,
+            "0.1.10": 2,
+            "0.1.11": 1,
+            "0.1.13": 1,
+            "0.1.14": 2,
+            "0.1.15": 1,
+            "0.1.16": 5,
+            "0.1.17": 115,
+            "0.1.5": 1,
+            "0.1.7": 1,
+            "0.1.8": 1,
+            "0.1.9": 2
+          }
+        }
+      },
+      "release": {
+        "github_tag": "argo-workflows-axi-v0.1.17",
+        "github_version": "0.1.17",
+        "github_published_at": "2026-11-16T08:08:08Z",
+        "npm_latest": "0.1.17",
+        "npm_published_at": "2026-11-16T21:42:31.352Z",
+        "in_sync": true,
+        "mismatch_hours": 0
+      }
+    },
+    "search-console-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "search-console-axi",
+          "downloads": [
+            {
+              "downloads": 16,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 30,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 22,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 20,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 8,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 29,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 4,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 19,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 47,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 33,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 42,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 16,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 39,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 20,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 4,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 36,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 11,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 21,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 40,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 40,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 52,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "search-console-axi",
+          "downloads": {
+            "0.0.0": 6,
+            "0.0.0-stage": 5,
+            "0.1.0": 4,
+            "0.1.1": 3,
+            "0.1.2": 4,
+            "0.1.3": 176,
+            "0.1.4": 6
+          }
+        }
+      },
+      "release": {
+        "github_tag": "search-console-axi-v0.1.4",
+        "github_version": "0.1.4",
+        "github_published_at": "2026-11-23T08:12:30Z",
+        "npm_latest": "0.1.3",
+        "npm_published_at": "2026-11-23T19:10:21.506Z",
+        "in_sync": false,
+        "mismatch_hours": 803.2631202777778
+      }
+    },
+    "k8s-axi": {
+      "github": {
+        "views": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "clones": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "referrers": "skipped: METRICS_TRAFFIC_TOKEN not set",
+        "paths": "skipped: METRICS_TRAFFIC_TOKEN not set"
+      },
+      "npm": {
+        "downloads": {
+          "start": "2026-11-26",
+          "end": "2026-12-25",
+          "package": "k8s-axi",
+          "downloads": [
+            {
+              "downloads": 10,
+              "day": "2026-11-26"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-11-27"
+            },
+            {
+              "downloads": 15,
+              "day": "2026-11-28"
+            },
+            {
+              "downloads": 16,
+              "day": "2026-11-29"
+            },
+            {
+              "downloads": 12,
+              "day": "2026-11-30"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-01"
+            },
+            {
+              "downloads": 15,
+              "day": "2026-12-02"
+            },
+            {
+              "downloads": 5,
+              "day": "2026-12-03"
+            },
+            {
+              "downloads": 12,
+              "day": "2026-12-04"
+            },
+            {
+              "downloads": 17,
+              "day": "2026-12-05"
+            },
+            {
+              "downloads": 4,
+              "day": "2026-12-06"
+            },
+            {
+              "downloads": 6,
+              "day": "2026-12-07"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-08"
+            },
+            {
+              "downloads": 8,
+              "day": "2026-12-09"
+            },
+            {
+              "downloads": 46,
+              "day": "2026-12-10"
+            },
+            {
+              "downloads": 14,
+              "day": "2026-12-11"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-12-12"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-12-13"
+            },
+            {
+              "downloads": 40,
+              "day": "2026-12-14"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-15"
+            },
+            {
+              "downloads": 24,
+              "day": "2026-12-16"
+            },
+            {
+              "downloads": 10,
+              "day": "2026-12-17"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-18"
+            },
+            {
+              "downloads": 3,
+              "day": "2026-12-19"
+            },
+            {
+              "downloads": 13,
+              "day": "2026-12-20"
+            },
+            {
+              "downloads": 1,
+              "day": "2026-12-21"
+            },
+            {
+              "downloads": 15,
+              "day": "2026-12-22"
+            },
+            {
+              "downloads": 29,
+              "day": "2026-12-23"
+            },
+            {
+              "downloads": 23,
+              "day": "2026-12-24"
+            },
+            {
+              "downloads": 46,
+              "day": "2026-12-25"
+            }
+          ]
+        },
+        "versions": {
+          "package": "k8s-axi",
+          "downloads": {
+            "0.1.1": 2,
+            "0.1.2": 1,
+            "0.1.3": 1,
+            "0.1.4": 2,
+            "0.1.5": 124
+          }
+        }
+      },
+      "release": {
+        "github_tag": "k8s-axi-v0.1.6",
+        "github_version": "0.1.6",
+        "github_published_at": "2026-12-21T08:02:35Z",
+        "npm_latest": "0.1.5",
+        "npm_published_at": "2026-11-23T19:10:15.786Z",
+        "in_sync": false,
+        "mismatch_hours": 142.39270527777776
+      }
+    }
+  }
+}
