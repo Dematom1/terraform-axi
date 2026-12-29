@@ -1,6 +1,4 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { load } from "js-yaml";
 import { expect, it } from "vitest";
@@ -45,18 +43,23 @@ it("reads the release key only in protected token steps", () => {
   expect(workflows["release-please.yml"].on.push.branches).toEqual(["main"]);
 });
 
+// The pinned token action covers this repository alone when both owner and
+// repositories are omitted, and the whole installation when only owner is set.
 it.each([
-  ["release creation", releasePlease, "${{ github.event.repository.name }}"],
-  ["real merge", weekly.release, "${{ steps.repository.outputs.name }}"],
-])("%s mints a narrow token that a named step consumes", (_, job, repositories) => {
+  [
+    "release creation",
+    releasePlease,
+    { owner: "${{ github.repository_owner }}", repositories: "${{ github.event.repository.name }}" },
+  ],
+  ["real merge", weekly.release, {}],
+])("%s mints a narrow token that a named step consumes", (_, job, scope) => {
   const mint = job.steps.findIndex(isMint);
   const step = job.steps[mint];
   expect(step.name).toBeTruthy();
   expect(step.with).toEqual({
     "app-id": "${{ secrets.RELEASE_APP_ID }}",
     "private-key": "${{ secrets.RELEASE_APP_PRIVATE_KEY }}",
-    owner: "${{ github.repository_owner }}",
-    repositories,
+    ...scope,
     "permission-contents": "write",
     "permission-pull-requests": "write",
   });
@@ -64,24 +67,6 @@ it.each([
   const user = job.steps.slice(mint + 1).find((next) => Object.values(next.with ?? {}).includes(token));
   expect(user?.name).toBeTruthy();
   for (const part of [job, step, user]) expect(part["continue-on-error"]).toBeUndefined();
-});
-
-// An owner with an empty repository list would cover the whole installation.
-it("names this repository before the merge token is minted", () => {
-  const steps = weekly.release.steps;
-  const index = steps.findIndex((step) => step.id === "repository");
-  expect(index).toBeGreaterThanOrEqual(0);
-  expect(index).toBeLessThan(steps.findIndex(isMint));
-  const dir = mkdtempSync(join(tmpdir(), "release-key-"));
-  const output = join(dir, "output");
-  try {
-    execFileSync("bash", ["--noprofile", "--norc", "-ec", steps[index].run], {
-      env: { GITHUB_REPOSITORY: "Dematom1/terraform-axi", GITHUB_OUTPUT: output },
-    });
-    expect(readFileSync(output, "utf8")).toBe("name=terraform-axi\n");
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
 });
 
 it("runs the reviewed merge action, keyless in a dry run and serialized", () => {

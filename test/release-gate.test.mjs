@@ -20,7 +20,10 @@ function gate(event, ref, day) {
     execFileSync("bash", ["--noprofile", "--norc", "-ec", script], {
       env: { TZ: "America/Los_Angeles", GITHUB_EVENT_NAME: event, GITHUB_REF: ref, GITHUB_OUTPUT: output },
     });
-    return readFileSync(output, "utf8").trim().split("\n").at(-1) === "run=true";
+    // Actions compares outputs without regard to case, so only the exact line counts.
+    const written = readFileSync(output, "utf8");
+    expect(["run=true\n", "run=false\n"]).toContain(written);
+    return written === "run=true\n";
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -36,6 +39,12 @@ it.each([
   ["workflow_dispatch", "2026-12-21", true],
 ])("release gate for %s on %s returns %s", (event, day, expected) => {
   expect(gate(event, "refs/heads/main", day)).toBe(expected);
+});
+
+it("hands the gate's answer to both merge jobs", () => {
+  expect(jobs.gate.outputs).toEqual({ run: "${{ steps.gate.outputs.run }}" });
+  expect(jobs.preview.needs).toBe("gate");
+  expect(jobs.release.needs).toBe("gate");
 });
 
 // GitHub's job conditions: the operators weekly-release.yml uses, with its
